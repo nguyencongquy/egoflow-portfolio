@@ -37,6 +37,6 @@ Two intermediate positions lacked reference boxes and were excluded. The forecas
 
 ## Scope and attribution
 
-This personal case study covers my work on a shared Team G05 project. The diagram uses synthetic points. The team code, individual annotations and sensor data remain private. These retrospective results describe selected cases. Performance on unseen driving sequences and the effect on annotation time remain open questions.
+This personal case study covers my work on a shared Team G05 project. The diagram uses synthetic points. Explore the [EgoFlow source code, algorithms and tests](https://github.com/nguyencongquy/egoflow) for implementation details. These retrospective results describe selected cases. Performance on unseen driving sequences and the effect on annotation time remain open questions.
 
 Dataset reference — Caesar et al., [nuScenes: A Multimodal Dataset for Autonomous Driving](https://openaccess.thecvf.com/content_CVPR_2020/html/Caesar_nuScenes_A_Multimodal_Dataset_for_Autonomous_Driving_CVPR_2020_paper.html), CVPR 2020.
