@@ -1,16 +1,28 @@
 # EgoFlow | 3D LiDAR annotation and tracking
 
-**Personal portfolio by Nguyen Cong Quy** · Computer vision and software engineering
+**Nguyen Cong Quy · Computer vision and software engineering**
+
+I worked on Team G05’s 3D annotation tool from planning through evaluation. My focus was helping annotators decide when to trust an automatically placed box and when to correct it. I developed and refined the LiDAR assistance workflow, integrated it into Studio and built the comparisons used to review its results.
 
 ![Illustration of a vehicle turning between two keyframes and a box fitted to the current scan](keyframes.svg)
 
 When a vehicle turns between two labelled frames, a straight path between its endpoints can put a 3D box outside the vehicle. EgoFlow lets an annotator inspect that estimate against the LiDAR points, adjust the box and check the object's identity across six camera views.
 
-## My work on EgoFlow
+## What I designed and built
 
-I integrated scan-assisted box fitting, keyframe interpolation and short-term motion prediction into the annotation workflow. I also built paired evaluations for the dashboard so reviewers could compare box overlap, centre position and heading frame by frame.
+| Area | My contribution |
+| --- | --- |
+| Planning and architecture | I mapped out how motion estimates, scan-based corrections and human review should interact. I proposed acceptance tests for changes to the tracking workflow. |
+| Algorithm development | I implemented the Studio integration for two-keyframe interpolation and short-term prediction. The workflow compensates for sensor motion before estimating the object's path. |
+| Algorithm refinement | I adapted the box-fitting logic to use points from each intermediate scan and retain the original estimate when too few points support a correction. I checked which individual boxes improved or regressed. |
+| Product interface | I added controls for replaying research cases in Studio and revised the inspector, timeline and review panels. I also developed the English interface for my portfolio edition. |
+| Evaluation | I built paired replays and a dashboard that compares predicted and reference boxes frame by frame. Reviewers can inspect centre error, heading error and 3D overlap together. |
 
-The viewer uses Three.js to display point clouds and oriented boxes. The evaluation workflow uses Python, NumPy and SciPy.
+**Tools I used** · Python, NumPy and SciPy for geometry and evaluation · React, TypeScript and Three.js for the interface and 3D viewer
+
+## A design decision I made
+
+A tight box around a cluster of points can still follow the wrong vehicle. I proposed keeping the motion estimate and the scan-fitted box separate so a reviewer could trace a correction back to its source. In Studio, an annotator can check the track against six camera views before accepting a change.
 
 ## What the evaluation measured
 
@@ -25,6 +37,6 @@ Two intermediate positions lacked reference boxes and were excluded. The forecas
 
 ## Scope and attribution
 
-I developed this portfolio around my contributions to the original Team G05 project. It contains an original schematic and aggregate results. The team repository, individual annotations and sensor data remain private. These retrospective results describe selected cases. Performance on unseen driving sequences and the effect on annotation time remain open questions.
+This personal case study covers my work on a shared Team G05 project. The diagram uses synthetic points. The team code, individual annotations and sensor data remain private. These retrospective results describe selected cases. Performance on unseen driving sequences and the effect on annotation time remain open questions.
 
 Dataset reference — Caesar et al., [nuScenes: A Multimodal Dataset for Autonomous Driving](https://openaccess.thecvf.com/content_CVPR_2020/html/Caesar_nuScenes_A_Multimodal_Dataset_for_Autonomous_Driving_CVPR_2020_paper.html), CVPR 2020.
